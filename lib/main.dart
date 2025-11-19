@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hesap_makinesi/core/calculator_logic.dart';
 import 'package:hesap_makinesi/core/theme.dart';
 
 void main() {
@@ -30,12 +31,7 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  final TextEditingController _controller = TextEditingController();
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
+  final CalculatorLogic _calc = CalculatorLogic();
 
   Widget build(BuildContext context) {
     return Scaffold(
@@ -48,24 +44,17 @@ class _MyHomePageState extends State<MyHomePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            TextField(
-              controller: _controller,
-              readOnly: true,
-              style: TextStyle(
-                fontSize: 48,
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-              ),
-              textAlign: TextAlign.right,
-              decoration: InputDecoration(
-                hintText: '0',
-                hintStyle: TextStyle(fontSize: 48, color: Colors.white54),
-                border: InputBorder.none,
-                focusedBorder: InputBorder.none,
-                contentPadding: EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 20,
+            Container(
+              padding: EdgeInsets.all(20),
+              alignment: Alignment.centerRight,
+              child: Text(
+                _calc.getDisplayText(),
+                style: TextStyle(
+                  fontSize: 48,
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
                 ),
+                textAlign: TextAlign.right,
               ),
             ),
             SizedBox(height: 5),
@@ -78,12 +67,20 @@ class _MyHomePageState extends State<MyHomePage> {
                   children: [
                     islemButonlari(
                       deger: "Sil",
-                      onPressed: () {},
+                      onPressed: () {
+                        setState(() {
+                          _calc.deleteLast();
+                        });
+                      },
                       color: AppColors.lightGray,
                     ),
                     islemButonlari(
                       deger: "C",
-                      onPressed: () {},
+                      onPressed: () {
+                        setState(() {
+                          _calc.clear();
+                        });
+                      },
                       color: AppColors.lightGray,
                     ),
                     islemButonlari(
@@ -93,7 +90,11 @@ class _MyHomePageState extends State<MyHomePage> {
                     ),
                     islemButonlari(
                       deger: "÷",
-                      onPressed: () {},
+                      onPressed: () {
+                        setState(() {
+                          _calc.selectOperation("÷");
+                        });
+                      },
                       color: AppColors.orange,
                     ),
                   ],
@@ -104,22 +105,38 @@ class _MyHomePageState extends State<MyHomePage> {
                   children: [
                     sayiButonlari(
                       deger: "7",
-                      controller: _controller,
-                      color: Color(0xFF505050),
+                      onPressed: () {
+                        setState(() {
+                          _calc.addNumber("7");
+                        });
+                      },
+                      color: AppColors.darkGray,
                     ),
                     sayiButonlari(
                       deger: "8",
-                      controller: _controller,
-                      color: Color(0xFF505050),
+                      onPressed: () {
+                        setState(() {
+                          _calc.addNumber("8");
+                        });
+                      },
+                      color: AppColors.darkGray,
                     ),
                     sayiButonlari(
                       deger: "9",
-                      controller: _controller,
-                      color: Color(0xFF505050),
+                      onPressed: () {
+                        setState(() {
+                          _calc.addNumber("9");
+                        });
+                      },
+                      color: AppColors.darkGray,
                     ),
                     islemButonlari(
                       deger: "x",
-                      onPressed: () {},
+                      onPressed: () {
+                        setState(() {
+                          _calc.selectOperation("x");
+                        });
+                      },
                       color: AppColors.orange,
                     ),
                   ],
@@ -130,22 +147,38 @@ class _MyHomePageState extends State<MyHomePage> {
                   children: [
                     sayiButonlari(
                       deger: "4",
-                      controller: _controller,
-                      color: Color(0xFF505050),
+                      onPressed: () {
+                        setState(() {
+                          _calc.addNumber("4");
+                        });
+                      },
+                      color: AppColors.darkGray,
                     ),
                     sayiButonlari(
                       deger: "5",
-                      controller: _controller,
-                      color: Color(0xFF505050),
+                      onPressed: () {
+                        setState(() {
+                          _calc.addNumber("5");
+                        });
+                      },
+                      color: AppColors.darkGray,
                     ),
                     sayiButonlari(
                       deger: "6",
-                      controller: _controller,
-                      color: Color(0xFF505050),
+                      onPressed: () {
+                        setState(() {
+                          _calc.addNumber("6");
+                        });
+                      },
+                      color: AppColors.darkGray,
                     ),
                     islemButonlari(
                       deger: "-",
-                      onPressed: () {},
+                      onPressed: () {
+                        setState(() {
+                          _calc.selectOperation("-");
+                        });
+                      },
                       color: AppColors.orange,
                     ),
                   ],
@@ -156,22 +189,38 @@ class _MyHomePageState extends State<MyHomePage> {
                   children: [
                     sayiButonlari(
                       deger: "1",
-                      controller: _controller,
-                      color: Color(0xFF505050),
+                      onPressed: () {
+                        setState(() {
+                          _calc.addNumber("1");
+                        });
+                      },
+                      color: AppColors.darkGray,
                     ),
                     sayiButonlari(
                       deger: "2",
-                      controller: _controller,
-                      color: Color(0xFF505050),
+                      onPressed: () {
+                        setState(() {
+                          _calc.addNumber("2");
+                        });
+                      },
+                      color: AppColors.darkGray,
                     ),
                     sayiButonlari(
                       deger: "3",
-                      controller: _controller,
-                      color: Color(0xFF505050),
+                      onPressed: () {
+                        setState(() {
+                          _calc.addNumber("3");
+                        });
+                      },
+                      color: AppColors.darkGray,
                     ),
                     islemButonlari(
                       deger: "+",
-                      onPressed: () {},
+                      onPressed: () {
+                        setState(() {
+                          _calc.selectOperation("+");
+                        });
+                      },
                       color: AppColors.orange,
                     ),
                   ],
@@ -182,22 +231,30 @@ class _MyHomePageState extends State<MyHomePage> {
                   children: [
                     sayiButonlari(
                       deger: "+-",
-                      controller: _controller,
-                      color: Color(0xFF505050),
+                      onPressed: () {},
+                      color: AppColors.darkGray,
                     ),
                     sayiButonlari(
                       deger: "0",
-                      controller: _controller,
-                      color: Color(0xFF505050),
+                      onPressed: () {
+                        setState(() {
+                          _calc.addNumber("0");
+                        });
+                      },
+                      color: AppColors.darkGray,
                     ),
                     sayiButonlari(
                       deger: ",",
-                      controller: _controller,
-                      color: Color(0xFF505050),
+                      onPressed: () {},
+                      color: AppColors.darkGray,
                     ),
                     islemButonlari(
                       deger: "=",
-                      onPressed: () {},
+                      onPressed: () {
+                        setState(() {
+                          _calc.calculate();
+                        });
+                      },
                       color: AppColors.orange,
                     ),
                   ],
@@ -213,13 +270,13 @@ class _MyHomePageState extends State<MyHomePage> {
 
 class sayiButonlari extends StatelessWidget {
   final String deger;
-  final TextEditingController controller;
+  final VoidCallback onPressed;
   final Color color;
 
   const sayiButonlari({
     super.key,
     required this.deger,
-    required this.controller,
+    required this.onPressed,
     required this.color,
   });
 
@@ -236,9 +293,7 @@ class sayiButonlari extends StatelessWidget {
           ),
           padding: EdgeInsets.zero,
         ),
-        onPressed: () {
-          controller.text += deger;
-        },
+        onPressed: onPressed,
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(
