@@ -85,7 +85,11 @@ class _MyHomePageState extends State<MyHomePage> {
                     ),
                     islemButonlari(
                       deger: "%",
-                      onPressed: () {},
+                      onPressed: () {
+                        setState(() {
+                          _calc.percentage();
+                        });
+                      },
                       color: AppColors.lightGray,
                     ),
                     islemButonlari(
@@ -231,7 +235,11 @@ class _MyHomePageState extends State<MyHomePage> {
                   children: [
                     sayiButonlari(
                       deger: "+-",
-                      onPressed: () {},
+                      onPressed: () {
+                        setState(() {
+                          _calc.toggleSign();
+                        });
+                      },
                       color: AppColors.darkGray,
                     ),
                     sayiButonlari(
@@ -245,7 +253,12 @@ class _MyHomePageState extends State<MyHomePage> {
                     ),
                     sayiButonlari(
                       deger: ",",
-                      onPressed: () {},
+                      onPressed: () {
+                        setState(() {
+                          _calc.addDecimal();
+                        });
+                      },
+
                       color: AppColors.darkGray,
                     ),
                     islemButonlari(
@@ -298,7 +311,7 @@ class sayiButonlari extends StatelessWidget {
           fit: BoxFit.scaleDown,
           child: Text(
             deger,
-            style: TextStyle(color: Colors.white, fontSize: 35),
+            style: TextStyle(color: Colors.white, fontSize: 50),
           ),
         ),
       ),
@@ -336,7 +349,7 @@ class islemButonlari extends StatelessWidget {
           fit: BoxFit.scaleDown,
           child: Text(
             deger,
-            style: TextStyle(color: Colors.white, fontSize: 24),
+            style: TextStyle(color: Colors.white, fontSize: 40),
           ),
         ),
       ),

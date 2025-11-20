@@ -62,8 +62,8 @@ class CalculatorLogic {
     if (previousNumber.isEmpty || currentNumber.isEmpty || operation.isEmpty) {
       return getDisplayText();
     }
-    double num1 = double.parse(previousNumber);
-    double num2 = double.parse(currentNumber);
+    double num1 = double.parse(previousNumber.replaceAll(',', '.'));
+    double num2 = double.parse(currentNumber.replaceAll(',', '.'));
     double result = 0;
 
     switch (operation) {
@@ -87,12 +87,72 @@ class CalculatorLogic {
     if (result % 1 == 0) {
       currentNumber = result.toInt().toString();
     } else {
-      currentNumber = result.toString();
+      currentNumber = result.toStringAsFixed(5);
+      currentNumber = currentNumber.replaceAll(RegExp(r'0*$'), '');
+      currentNumber = currentNumber.replaceAll(RegExp(r'\.$'), '');
+      currentNumber = currentNumber.replaceAll(
+        '.',
+        ',',
+      ); // Noktayı tekrar virgüle çevir
     }
     previousNumber = '';
     operation = '';
     shouldResetDisplay = true;
 
+    return getDisplayText();
+  }
+
+  String percentage() {
+    if (operation.isEmpty || previousNumber.isEmpty) {
+      double num = double.parse(currentNumber);
+      currentNumber = (num / 100).toString();
+      return getDisplayText();
+    }
+
+    double base = double.parse(previousNumber);
+    double percent = double.parse(currentNumber);
+    switch (operation) {
+      case '+':
+      case '-':
+        // 100 + 20% → 20'yi 100'ün %20'sine çevir → 20
+        currentNumber = ((base * percent) / 100).toString();
+        break;
+      case 'x':
+      case '÷':
+        // 100 x 20% → 20'yi 0.2'ye çevir
+        currentNumber = (percent / 100).toString();
+        break;
+    }
+
+    return getDisplayText();
+  }
+
+  String addDecimal() {
+    if (shouldResetDisplay) {
+      currentNumber = '0,';
+      shouldResetDisplay = false;
+    } else if (currentNumber.isEmpty) {
+      currentNumber = '0,';
+    } else if (currentNumber.contains(',')) {
+      return getDisplayText();
+    } else {
+      currentNumber = currentNumber + ',';
+    }
+    return getDisplayText();
+  }
+
+  String toggleSign() {
+    if (currentNumber.isEmpty || currentNumber == '0') {
+      return getDisplayText();
+    }
+     if (currentNumber.startsWith('-')) {
+      currentNumber = currentNumber.substring(1); // İlk karakteri (- işaretini) çıkar
+    } 
+    // Eğer sayı pozitifse negatif yap
+    else {
+      currentNumber = '-$currentNumber'; // Başına - ekle
+    }
+    
     return getDisplayText();
   }
 }
